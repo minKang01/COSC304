@@ -1,6 +1,6 @@
 """Lab 8 TODO: product details with URL and database images."""
 
-from flask import Blueprint, request, url_for, current_app
+from flask import Blueprint, request, url_for, current_app, session
 from db import get_connection
 from html_utils import escape_html, format_currency, html_page
 
@@ -74,6 +74,44 @@ def product_details():
         #       Flask's url_for() safely URL-encodes query parameters.
         cart_link = escape_html(url_for("addcart.add_to_cart", id=product[0],
                                        name=product[1], price=str(product[2])))
+        
+        
+        # Reviews for this product
+        sql = ("SELECT r.reviewRating, r.reviewDate, r.reviewComment, c.firstName "
+               "FROM review r JOIN customer c ON r.customerId = c.customerId "
+               "WHERE r.productId = ? ORDER BY r.reviewDate DESC")
+        cursor.execute(sql, (product_id,))
+        reviews = cursor.fetchall()
+
+        html += "<h2>Customer Reviews</h2>"
+        if len(reviews) == 0:
+            html += "<p>No reviews yet.</p>"
+        else:
+            ratings = [r[0] for r in reviews if r[0] is not None]
+            if ratings:
+                html += f"<p>Average rating: {sum(ratings) / len(ratings):.1f} / 5 ({len(ratings)} reviews)</p>"
+            html += "<table border='1'><tr><th>Rating</th><th>Date</th><th>Customer</th><th>Comment</th></tr>"
+            for r in reviews:
+                html += (f"<tr><td>{escape_html(r[0])}</td><td>{escape_html(r[1])}</td>"
+                         f"<td>{escape_html(r[3])}</td><td>{escape_html(r[2])}</td></tr>")
+            html += "</table>"
+
+        if session.get("authenticatedUser"):
+            html += f"""
+                <h3>Write a review</h3>
+                <form method="post" action="/review">
+                  <input type="hidden" name="productId" value="{product[0]}">
+                  Rating:
+                  <select name="rating">
+                    <option>5</option><option>4</option><option>3</option>
+                    <option>2</option><option>1</option>
+                  </select><br>
+                  <textarea name="comment" rows="4" cols="50" maxlength="1000"></textarea><br>
+                  <input type="submit" value="Submit Review">
+                </form>
+            """
+        else:
+            html += '<p><a href="/login">Log in</a> to write a review.</p>'
         html += f"""
             <h3><a href="{cart_link}">Add to Cart</a></h3>
             <h3><a href="/listprod">Continue Shopping</a></h3>
