@@ -20,7 +20,7 @@ def review_products():
     comment = request.form.get("comment","").strip()
     if not product_id_text.isdecimal() or int(product_id_text) <= 0:
         return error_page("Invalid product ID")
-    product_id = product_id_text
+    product_id = int(product_id_text)
 
     if not rating_text.isdecimal() or not (1 <= int(rating_text) <= 5):
         return error_page("Invalid rating", product_id= product_id)
@@ -32,16 +32,19 @@ def review_products():
     try:
         connection = get_connection()
         cursor = connection.cursor()
-        cursor.execute("SELECT customerId FROM customer WHERE userid = ?", session["authenticatedUser"])
+        cursor.execute("SELECT customerId FROM customer WHERE userid = ?", (session["authenticatedUser"],))
         customer = cursor.fetchone()
         if customer is None:
             return error_page("Customer DNE", product_id=product_id)
         customer_id = customer[0]
-        
         insert = """INSERT INTO review (reviewRating, reviewDate, customerId, productId, reviewComment) 
-                    VALUES (?, GETDATE(), ?,?,?)"""
+                    SELECT ?, GETDATE(), ?,?,? 
+                    WHERE EXISTS (SELECT 1 FROM product WHERE productId = ?)"""
 
-        cursor.execute(insert, rating, customer_id, product_id, comment)
+        cursor.execute(insert, rating, customer_id, product_id, comment, product_id)
+        if cursor.rowcount == 0:
+            connection.rollback()
+            return error_page("Product ID does not exist")
         connection.commit()
         return redirect(url_for("product.product_details", id = product_id))
     except Exception:
