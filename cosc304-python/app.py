@@ -7,7 +7,7 @@ from flask import Flask, render_template, session
 from routes import (addcart, checkout, listorder, listprod, loaddata,
                     order, showcart)
 from routes import (admin, customer, display_image, login, logout,review,
-                    product, ship, validate_login)
+                    product, ship, validate_login, recommend)
 
 # The Lab 7 views directory now contains a dynamic Jinja home page.
 app = Flask(__name__, template_folder="views")
@@ -21,7 +21,7 @@ def index():
 
 
 for module in (loaddata, listorder, listprod, addcart, showcart, checkout, order,
-               login, validate_login, logout, review,product, display_image,
+               login, validate_login, logout, review, recommend, product, display_image,
                admin, customer, ship):
     app.register_blueprint(module.bp)
 

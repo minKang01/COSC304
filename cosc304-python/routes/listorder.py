@@ -72,7 +72,7 @@ def list_orders():
             <p><a href="/">Back to main page</a></p>
         """
 
-        return html_page("Min and Harsh Grocery Order List", html)
+        return html_page("Min and Harsh Shop Order List", html)
     
     except Exception:
         # Log the actual error in the terminal; do not display credentials to users.

@@ -100,7 +100,7 @@ def place_order():
         # TODO: Clear session['productList'] only after the order is committed.
         session["productList"] = {}
 
-        return html_page("Min and Harsh Grocery Order Processing", html)
+        return html_page("Min and Harsh Shop Order Processing", html)
     except Exception:
         current_app.logger.exception("Unable to process order")
         # TODO (Q2): Roll back any uncommitted inserts on a failure.

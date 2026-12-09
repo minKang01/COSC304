@@ -28,6 +28,7 @@ def review_products():
 
     if len(comment) > 1000:
         return error_page("Too long comment", product_id=product_id)
+    
     connection = None
     try:
         connection = get_connection()
