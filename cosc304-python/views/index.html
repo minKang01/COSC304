@@ -6,18 +6,12 @@
 <h2 style="text-align:center"><a href="/listprod">Begin Shopping</a></h2>
 <h2 style="text-align:center"><a href="/listorder">List All Orders</a></h2>
 
-{% if user_name %}
-<h3 style="text-align:center">Signed in as: {{ user_name }}</h3>
-<h2 style="text-align:center"><a href="/logout">Log Out</a></h2>
-{% else %}
-<h2 style="text-align:center"><a href="/login">Register/Log In</a></h2>
-{% endif %}
-
 <h2 style="text-align:center"><a href="/customer">Customer Information</a></h2>
 {% if is_admin %}
 <h2 style="text-align:center"><a href="/admin">Administrator Report</a></h2>
 <h2 style="text-align: center"><a href="/admin/inventory">Admin Inventory</a></h2>
 <h2 style="text-align: center"><a href="/admin/products">Admin Manage Products</a></h2>
+<h2 style="text-align: center"><a href="/admin/reports">Sales Charts</a></h2>
 {% endif %}
 <h3 style="text-align:center">Shipment Tests</h3>
 <p style="text-align:center"><a href="/ship?orderId=1">Process order 1</a> |
@@ -25,5 +19,13 @@
 <p style="text-align:center"><small>Shipment processing changes inventory once implemented.
 Use the sample database for these tests.</small></p>
 <h2 style="text-align:center"><a href="/recommend">Recommended for You</a></h2>
+
+{% if user_name %}
+<h2 style="text-align:center"><a href="/logout">Log Out</a></h2>
+<h3 style="text-align:center">Signed in as: {{ user_name }}</h3>
+{% else %}
+<h2 style="text-align:center"><a href="/login">Register/Log In</a></h2>
+{% endif %}
+
 </body>
 </html>

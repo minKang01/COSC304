@@ -1,5 +1,3 @@
-"""Administrator product management: list, add, edit, delete."""
-
 from decimal import Decimal, InvalidOperation
 
 from flask import Blueprint, request, current_app, redirect, url_for
