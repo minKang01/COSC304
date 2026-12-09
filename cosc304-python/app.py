@@ -2,7 +2,8 @@
 
 import os
 
-from flask import Flask, render_template, session
+from flask import Flask, render_template, session, current_app
+from db import get_connection
 
 from routes import (addcart, checkout, listorder, listprod, loaddata,
                     order, showcart, register)
@@ -15,9 +16,29 @@ app = Flask(__name__, template_folder="views")
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "cosc304-local-lab-session-secret")
 
 
+def check_is_admin():
+    user_id = session.get("authenticatedUser")
+    if not user_id:
+        return False
+
+    connection = None
+    try:
+        connection = get_connection()
+        cursor = connection.cursor()
+        cursor.execute("SELECT role FROM customer WHERE userid = ?", (user_id,))
+        row = cursor.fetchone()
+        return row is not None and row[0] == "admin"
+    except Exception:
+        current_app.logger.exception("Error checking admin role")
+        return False
+    finally:
+        if connection is not None:
+            connection.close()
+
+
 @app.get("/")
 def index():
-    return render_template("index.html", user_name=session.get("authenticatedUser"))
+    return render_template("index.html", user_name=session.get("authenticatedUser"), is_admin = check_is_admin())
 
 
 for module in (loaddata, listorder, listprod, addcart, showcart, checkout, order,
