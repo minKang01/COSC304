@@ -34,6 +34,7 @@ CREATE TABLE customer (
     userid              VARCHAR(20),
     password            VARCHAR(30),
     PRIMARY KEY (customerId)
+    UNIQUE (email)
 );
 
 CREATE TABLE paymentmethod (
