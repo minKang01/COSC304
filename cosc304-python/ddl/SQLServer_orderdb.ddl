@@ -24,17 +24,16 @@ CREATE TABLE customer (
     customerId          INT IDENTITY,
     firstName           VARCHAR(40),
     lastName            VARCHAR(40),
-    email               VARCHAR(50),
+    email               VARCHAR(50) NOT NULL UNIQUE,
     phonenum            VARCHAR(20),
     address             VARCHAR(50),
     city                VARCHAR(40),
     state               VARCHAR(20),
     postalCode          VARCHAR(20),
     country             VARCHAR(40),
-    userid              VARCHAR(20),
+    userid              VARCHAR(20) NOT NULL UNIQUE,
     password            VARCHAR(30),
     PRIMARY KEY (customerId)
-    UNIQUE (email)
 );
 
 CREATE TABLE paymentmethod (

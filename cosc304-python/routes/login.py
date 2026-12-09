@@ -22,5 +22,5 @@ def login_page():
           </label></p>
           <p><button type="submit">Log In</button></p>
         </form>
-        <p><a href="/">Main Page</a></p>
+        <p><a href="/">Main Page</a> | <a href="/register">Register New Account</a></p>
     """)

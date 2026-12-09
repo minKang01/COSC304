@@ -5,7 +5,7 @@ import os
 from flask import Flask, render_template, session
 
 from routes import (addcart, checkout, listorder, listprod, loaddata,
-                    order, showcart)
+                    order, showcart, register)
 from routes import (admin, customer, display_image, login, logout,review,
                     product, ship, validate_login, recommend)
 
@@ -22,7 +22,7 @@ def index():
 
 for module in (loaddata, listorder, listprod, addcart, showcart, checkout, order,
                login, validate_login, logout, review, recommend, product, display_image,
-               admin, customer, ship):
+               admin, customer, ship, register):
     app.register_blueprint(module.bp)
 
 
