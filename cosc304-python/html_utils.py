@@ -14,4 +14,16 @@ def format_currency(value):
 
 def html_page(title, body):
     return ("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
-            f"<title>{escape_html(title)}</title></head><body>{body}</body></html>")
+            "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+            f"<title>{escape_html(title)}</title>"
+            "<link rel='stylesheet' href='/static/style.css'></head>"
+            "<body>"
+            "<nav class='topbar'>"
+            "<a href='/'>Home</a>"
+            "<a href='/listprod'>Shop</a>"
+            "<a href='/listorder'>Orders</a>"
+            "<a href='/customer'>Account</a>"
+            "<a href='/recommend'>Recommended</a>"
+            "</nav>"
+            f"<main>{body}</main>"
+            "</body></html>")

@@ -24,7 +24,7 @@ def get_categories(cursor):
 def product_form(values, categories, action, title, error=None, show_stock=False):
     html = f"<h1>{escape_html(title)}</h1>"
     if error:
-        html += f'<p style="color:red">{escape_html(error)}</p>'
+        html += f'<p class="error">{escape_html(error)}</p>'
     html += f'<form method="post" action="{escape_html(action)}"><table>'
     html += (f'<tr><td>Name</td><td><input type="text" name="productName" maxlength="40" '
              f'value="{escape_html(values.get("productName", ""))}" required></td></tr>')

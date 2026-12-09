@@ -21,7 +21,7 @@ REG_FIELDS = [
 def register_form(values, error=None):
     html = "<h1>Create an Account</h1>"
     if error:
-        html += f'<p style="color:red">{escape_html(error)}</p>'
+        html += f'<p class="error">{escape_html(error)}</p>'
     html += '<form method="post" action="/register"><table>'
     for column, label, max_len, required, input_type in REG_FIELDS:
         # never re-fill the password field

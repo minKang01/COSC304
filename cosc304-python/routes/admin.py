@@ -104,11 +104,11 @@ def view_inventory():
         html = "<h1>Inventory</h1>"
         message = request.args.get("msg", "")
         if message == "saved":
-            html += '<p style="color:green">Inventory updated.</p>'
+            html += '<p class="success">Inventory updated.</p>'
         elif message == "invalid":
-            html += '<p style="color:red">Invalid quantity.</p>'
+            html += '<p class="error">Invalid quantity.</p>'
         elif message == "missing":
-            html += '<p style="color:red">Inventory row not found.</p>'
+            html += '<p class="error">Inventory row not found.</p>'
 
         html += """<table border="1">
             <tr><th>Product</th><th>Warehouse</th><th>Quantity</th><th></th></tr>"""
