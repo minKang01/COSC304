@@ -15,7 +15,7 @@ def ship_order():
     if not raw_order_id.isdecimal() or len(raw_order_id) > 9 or int(raw_order_id) <= 0:
         return html_page("Shipment Processing", """
             <h1>Invalid order ID</h1>
-            <p><a href="/">Main Page</a></p>
+            <p><a class="button" href="/">Main Page</a></p>
         """), 400
     order_id = int(raw_order_id)
 
@@ -64,7 +64,7 @@ def ship_order():
                 return html_page("Shipment Processing", f"""
                     <h1>Not enough inventory for product {product_id}</h1>
                     <p>Ordered {quantity}, warehouse 1 has {inventory}. No changes were made.</p>
-                    <p><a href="/">Main Page</a></p>
+                    <p><a class="button" href="/">Main Page</a></p>
                 """)
             sql = ("UPDATE productinventory SET quantity = quantity - ? WHERE productId = ? AND warehouseId = 1")
             cursor.execute(sql, quantity, product_id)
@@ -79,7 +79,7 @@ def ship_order():
         html += f"""
             </table>
             <h1>Shipment for Order {order_id} Processed Successfully</h1>
-            <p><a href="/">Main Page</a></p>
+            <p><a class="button" href="/">Main Page</a></p>
         """
 
         return html_page("Shipment Processing", html)
@@ -91,7 +91,7 @@ def ship_order():
             connection.rollback()
         return html_page("Shipment Processing", """
             <h1>Error processing shipment</h1>
-            <p><a href="/">Main Page</a></p>
+            <p><a class="button" href="/">Main Page</a></p>
         """), 500
     finally:
         if connection is not None:

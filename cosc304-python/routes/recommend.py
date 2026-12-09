@@ -52,7 +52,7 @@ def render_recommendation(cursor):
     html = "<h3>Recommended for you</h3><ul>"
     for r in recs:
         detail = escape_html(url_for("product.product_details", id=r[0]))
-        html += f'<li><a href="{detail}">{escape_html(r[1])}</a> - {format_currency(r[2])}</li>'
+        html += f'<p><li><a class="button" href="{detail}">{escape_html(r[1])}</a> - {format_currency(r[2])}</li></p>'
     return html + "</ul>"
 
 @bp.get("/recommend")

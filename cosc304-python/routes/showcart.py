@@ -12,7 +12,7 @@ def show_cart():
     product_list = session.get("productList")
     if product_list is None or len(product_list) == 0:
         return html_page("Your Shopping Cart", "<h1>Your shopping cart is empty!</h1>"
-            '<p><a href="/listprod">Continue Shopping</a></p>')
+            '<p><a class="button" href="/listprod">Continue Shopping</a></p>')
 
     html = """
         <h1>Your Shopping Cart</h1>
@@ -55,8 +55,8 @@ def show_cart():
     html += f"""
         <tr><td colspan="4"><strong>Order Total</strong></td><td>{format_currency(total)}</td><td></td></tr>
         </table>
-        <h2><a href="/checkout">Check Out</a></h2>
-        <p><a href="/listprod">Continue Shopping</a></p>
+        <h2><a class="button" href="/checkout">Check Out</a></h2>
+        <p><a class="button" href="/listprod">Continue Shopping</a></p>
     """
 
     return html_page("Your Shopping Cart", html)

@@ -69,7 +69,7 @@ def list_orders():
 
         html += """
             </table>
-            <p><a href="/">Back to main page</a></p>
+            <p><a class="button" href="/">Back to main page</a></p>
         """
 
         return html_page("Min and Harsh Shop Order List", html)

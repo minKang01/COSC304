@@ -97,7 +97,7 @@ def list_products():
             price = format_currency(product[2])
 
             html += f"""
-                <tr><td><a href="{link}">Add to Cart</a></td><td><a href="{detail_link}">{product_name}</a></td><td>{price}</td></tr>
+                <tr><td><a class="button" href="{link}">Add to Cart</a></td><td><a class="button" href="{detail_link}">{product_name}</a></td><td>{price}</td></tr>
             """
 
         html += """

@@ -43,7 +43,7 @@ def product_form(values, categories, action, title, error=None, show_stock=False
         html += (f'<tr><td>Initial stock</td><td><input type="number" name="initialStock" min="0" '
                  f'max="1000000" value="{escape_html(values.get("initialStock", ""))}"> '
                  f'<small>(optional, first warehouse)</small></td></tr>')
-    html += '</table><input type="submit" value="Save"> <a href="/admin/products">Cancel</a></form>'
+    html += '</table><input type="submit" value="Save"> <a class="button" href="/admin/products">Cancel</a></form>'
     return html
 
 
@@ -101,7 +101,7 @@ def list_admin_products():
         message = MESSAGES.get(request.args.get("msg", ""))
         if message:
             html += f'<p style="color:{message[0]}">{escape_html(message[1])}</p>'
-        html += '<p><a href="/admin/products/new">Add a product</a></p>'
+        html += '<p><a class="button" href="/admin/products/new">Add a product</a></p>'
         html += ('<table border="1"><tr><th>ID</th><th>Name</th><th>Category</th>'
                  '<th>Price</th><th></th></tr>')
         for pid, pname, price, cname in cursor:
@@ -112,14 +112,14 @@ def list_admin_products():
                   <td>{escape_html(cname or "")}</td>
                   <td>{format_currency(price)}</td>
                   <td>
-                    <a href="/admin/products/{pid}/edit">Edit</a>
+                    <a class="button" href="/admin/products/{pid}/edit">Edit</a>
                     <form method="post" action="/admin/products/{pid}/delete" style="display:inline"
                           onsubmit="return confirm('Delete this product?');">
                       <input type="submit" value="Delete">
                     </form>
                   </td>
                 </tr>"""
-        html += '</table><p><a href="/admin">Admin</a> | <a href="/">Main Page</a></p>'
+        html += '</table><p><a class="button" href="/admin">Admin</a> | <a class="button" href="/">Main Page</a></p>'
         return html_page("Manage Products", html)
     except Exception:
         current_app.logger.exception("Error listing products")

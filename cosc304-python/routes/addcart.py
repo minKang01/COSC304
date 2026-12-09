@@ -20,9 +20,9 @@ def add_to_cart():
         price, valid_price = None, False
 
     if not re.fullmatch(r"[1-9][0-9]{0,9}", product_id) or int(product_id) > 2147483647:
-        return ('Invalid product information. <a href="/listprod">Return to products</a>', 400)
+        return ('Invalid product information. <a class="button" href="/listprod">Return to products</a>', 400)
     if not name.strip() or not valid_price:
-        return ('Invalid product information. <a href="/listprod">Return to products</a>', 400)
+        return ('Invalid product information. <a class="button" href="/listprod">Return to products</a>', 400)
 
     # Flask stores the cart in a signed browser session cookie. Reassign the
     # mapping so Flask persists changes to nested session values.

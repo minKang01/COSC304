@@ -33,7 +33,7 @@ def register_form(values, error=None):
     html += ('<tr><td>Confirm Password</td><td>'
              '<input type="password" name="confirm" maxlength="30" required></td></tr>')
     html += '</table><input type="submit" value="Register"> '
-    html += '<a href="/login">Already have an account?</a></form>'
+    html += '<a class="button" href="/login">Already have an account?</a></form>'
     return html
 
 

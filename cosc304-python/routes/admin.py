@@ -23,7 +23,7 @@ def require_admin():
         if row is None or row[0] != "admin":
             return html_page("Access Denied", """
                 <h1>Administrator access required</h1>
-                <p><a href="/">Main Page</a></p>
+                <p><a class="button" href="/">Main Page</a></p>
             """), 403
         return None
     except Exception:
@@ -69,7 +69,7 @@ def admin_report():
             """
         html += """
             </table>
-            <p><a href="/">Main Page</a> | <a href="/admin/inventory">View Inventory</a></p>
+            <p><a class="button" href="/">Main Page</a> | <a class="button" href="/admin/inventory">View Inventory</a></p>
         """
 
         return html_page("Administrator Report", html)
@@ -125,7 +125,7 @@ def view_inventory():
                   </form>
                 </tr>"""
         html += """</table>
-            <p><a href="/admin">Sales Report</a> | <a href="/">Main Page</a></p>"""
+            <p><a class="button" href="/admin">Sales Report</a> | <a class="button" href="/">Main Page</a></p>"""
         return html_page("Inventory", html)
     except Exception:
         current_app.logger.error("Error loading inventory")

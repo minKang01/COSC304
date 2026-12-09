@@ -94,7 +94,7 @@ def place_order():
             </table>
             <h2>Order Total: {format_currency(total)}</h2>
             <h2>Order completed. Your order reference number is: {order_id}</h2>
-            <p><a href="/">Back to main page</a></p>
+            <p><a class="button" href="/">Back to main page</a></p>
         """
 
         # TODO: Clear session['productList'] only after the order is committed.

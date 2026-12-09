@@ -15,7 +15,7 @@ def product_details():
     if not product_id_text.isdecimal() or int(product_id_text) <= 0:
         return html_page("Product Details", """
             <h1>Invalid product ID</h1>
-            <p><a href="/listprod">Continue Shopping</a> </p>
+            <p><a class="button" href="/listprod">Continue Shopping</a> </p>
         """), 400
 
     product_id = int(product_id_text)
@@ -38,7 +38,7 @@ def product_details():
         if product is None:
             return html_page("Product Details", """
                 <h1>Product not found</h1>
-                <p><a href="/listprod">Continue Shopping</a> </p>
+                <p><a class="button" href="/listprod">Continue Shopping</a> </p>
             """), 404
 
         # TODO: Display the name, price and description, escaping HTML text.
@@ -113,9 +113,9 @@ def product_details():
         else:
             html += '<p><a href="/login">Log in</a> to write a review.</p>'
         html += f"""
-            <h3><a href="{cart_link}">Add to Cart</a></h3>
-            <h3><a href="/listprod">Continue Shopping</a></h3>
-            <h3><a href="/">Main Page</a></h3>
+            <h3><a class="button" href="{cart_link}">Add to Cart</a></h3>
+            <h3><a class="button" href="/listprod">Continue Shopping</a></h3>
+            <h3><a class="button" href="/">Main Page</a></h3>
         """
 
         return html_page("Product Details", html)
@@ -123,7 +123,7 @@ def product_details():
         current_app.logger.exception("Error displaying product details")
         return html_page("Product Details", """
             <h1>Error displaying product details</h1>
-            <p><a href="/listprod">Continue Shopping</a></p>
+            <p><a class="button" href="/listprod">Continue Shopping</a></p>
         """), 500
     finally:
         if connection is not None:

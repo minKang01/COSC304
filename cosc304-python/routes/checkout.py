@@ -19,5 +19,5 @@ def checkout():
         <input type="submit" value="Place Order">
         <input type="reset" value="Reset">
         </form>
-        <p><a href="/showcart">Return to Shopping Cart</a></p>
+        <p><a class="button" href="/showcart">Return to Shopping Cart</a></p>
     """)

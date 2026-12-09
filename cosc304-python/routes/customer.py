@@ -30,7 +30,7 @@ def customer_information():
         if customer is None:
             return html_page("Customer Information", """
                 <h1>Customer info not found</h1>
-                <p><a href="/">Main Page</a></p>
+                <p><a class="button" href="/">Main Page</a></p>
             """), 404
 
     # TODO: Handle a missing customer record; close database resources.
@@ -42,13 +42,13 @@ def customer_information():
             else:
                 value = escape_html(str(customer[i]))
             html += f"<tr><td>{labels[i]}</td><td>{value}</td></tr>"
-        html += "</table><p><a href='/customer/edit'>Edit Information</a> | <a href='/'>Main Page</a></p>"
+        html += "</table><p><a class='button' href='/customer/edit'>Edit Information</a> | <a class='button' href='/'>Main Page</a></p>"
         return html_page("Customer Information", html)
     except Exception:
         current_app.logger.exception("Error retrieving customer information")
         return html_page("Customer Information", """
             <h1>Error retrieving customer information</h1>
-            <p><a href="/">Main Page</a></p>
+            <p><a class="button" href="/">Main Page</a></p>
         """), 500
     finally:
         if connection is not None:
@@ -79,7 +79,7 @@ def edit_form(values, error = None):
                  f'<input type="text" name="{column}" maxlength="{max_len}" '
                  f'value="{value}"{req}></td></tr>')
     html += '</table><input type="submit" value="Save"> '
-    html += '<a href="/customer">Cancel</a></form>'
+    html += '<a class="button" href="/customer">Cancel</a></form>'
     return html
 
 @bp.get("/customer/edit")

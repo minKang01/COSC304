@@ -7,7 +7,7 @@ bp = Blueprint("review", __name__)
 
 def error_page(msg, product_id = None):
     back = (f'<a href="/product?id={product_id}">Back to product</a>'
-            if product_id else '<a href = "/listprod">Countinue Shopping</a>')
+            if product_id else '<a class="button" href = "/listprod">Countinue Shopping</a>')
     return html_page("Review Error", f"<h1>{escape_html(msg)}</h1><p>{back}</p>")
 
 @bp.post("/review")

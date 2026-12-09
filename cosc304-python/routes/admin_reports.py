@@ -122,7 +122,7 @@ def reports():
 
         <h3>Low stock (3 or fewer)</h3>
         <table border="1"><tr><th>Product</th><th>Units</th></tr>__LOW__</table>
-        <p><a href="/admin">Admin</a> | <a href="/">Main Page</a></p>
+        <p><a class="button" href="/admin">Admin</a> | <a class="button" href="/">Main Page</a></p>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script>
