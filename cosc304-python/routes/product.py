@@ -113,9 +113,9 @@ def product_details():
         else:
             html += '<p><a href="/login">Log in</a> to write a review.</p>'
         html += f"""
-            <h3><a class="button" href="{cart_link}">Add to Cart</a></h3>
-            <h3><a class="button" href="/listprod">Continue Shopping</a></h3>
-            <h3><a class="button" href="/">Main Page</a></h3>
+            <p><a class="button" href="{cart_link}">Add to Cart</a></p>
+            <p><a class="button" href="/listprod">Continue Shopping</a></p>
+            <p><a class="button" href="/">Main Page</a></p>
         """
 
         return html_page("Product Details", html)

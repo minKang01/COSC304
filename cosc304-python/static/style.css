@@ -87,3 +87,12 @@ input[type=reset] { background: #6b7280; }
   main { margin: 0; border-radius: 0; padding: 1rem; }
   table { display: block; overflow-x: auto; }
 }
+
+img {
+  max-width: 300px;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
