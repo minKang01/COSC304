@@ -7,20 +7,20 @@
    <main style="text-align: center">
       <h1>Welcome to Min and Harsh Shop</h1>
       <p><a class="button" href="/listprod">Begin Shopping</a></p>
-      <p><a class="button" href="/listorder">List All Orders</a></p>
 
       <p><a class="button" href="/customer">Customer Information</a><p>
       {% if is_admin %}
+      <p><a class="button" href="/listorder">List All Orders</a></p>
       <p><a class="button" href="/admin">Administrator Report</a></p>
       <p><a class="button" href="/admin/inventory">Admin Inventory</a></p>
       <p><a class="button" href="/admin/products">Admin Manage Products</a></p>
       <p><a class="button" href="/admin/reports">Sales Charts</a></p>
-      {% endif %}
       <p>Shipment Tests</p>
       <p><a class="button" href="/ship?orderId=1">Process order 1</a> |
          <a class="button" href="/ship?orderId=3">Process order 3</a></p>
       <p><small>Shipment processing changes inventory once implemented.
       Use the sample database for these tests.</small></p>
+      {% endif %}
       <p><a class="button" href="/recommend">Recommended for You</a></p>
 
       {% if user_name %}
